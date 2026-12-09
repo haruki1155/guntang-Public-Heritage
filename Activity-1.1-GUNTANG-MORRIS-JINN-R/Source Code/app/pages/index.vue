@@ -81,9 +81,12 @@ useHead({
             <SearchForm v-model="search" />
           </div>
 
-          <HeritageGrid :destinations="filteredDestinations" />
+          <HeritageGrid
+            v-if="filteredDestinations.length > 0"
+            :destinations="filteredDestinations"
+          />
 
-          <p v-if="filteredDestinations.length === 0" class="empty-state" role="status">
+          <p v-else class="empty-state" role="status">
             No destinations match your search.
           </p>
         </div>
@@ -192,7 +195,7 @@ useHead({
 
 .search-wrapper {
   max-width: 42rem;
-  margin-block: var(--space-3);
+  margin-block: var(--space-3) var(--space-4);
 }
 
 .empty-state {

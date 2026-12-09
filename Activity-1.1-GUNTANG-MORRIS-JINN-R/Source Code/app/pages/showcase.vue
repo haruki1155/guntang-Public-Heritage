@@ -85,7 +85,9 @@ useHead({
           <div class="showcase-grid showcase-grid--wide">
             <article id="preview-heritage-card" class="surface-card showcase-card">
               <h3>Heritage Card</h3>
-              <HeritageCard v-bind="destinations[0]" />
+              <div class="heritage-card-preview">
+                <HeritageCard v-bind="destinations[0]" />
+              </div>
             </article>
 
             <article id="preview-search-form" class="surface-card showcase-card">
@@ -145,6 +147,15 @@ useHead({
   padding: var(--space-3);
 }
 
+.showcase-card > h3 {
+  margin-top: 0;
+  margin-bottom: var(--space-2);
+}
+
+.heritage-card-preview {
+  max-width: 24rem;
+}
+
 .swatches {
   display: grid;
   gap: 0.75rem;
@@ -191,19 +202,24 @@ useHead({
 }
 
 @media (min-width: 48rem) {
-  .showcase-grid {
+  .showcase-grid,
+  .showcase-grid--wide {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .showcase-grid--wide,
   .showcase-grid--full {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (min-width: 72rem) {
-  .showcase-grid {
+  .showcase-grid,
+  .showcase-grid--wide {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .showcase-grid--full {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>
